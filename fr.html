@@ -174,7 +174,7 @@
     </footer>
   </main>
 
- <!-- Widget Chat IA -->
+<!-- Widget Chat IA (FR) -->
 <style>
   #ai-chat-btn {
     position: fixed; bottom: 20px; right: 20px; z-index: 9999;
@@ -208,18 +208,18 @@
   }
 </style>
 
-<button id="ai-chat-btn">💬 Ask AI / IA</button>
-<div id="ai-chat-box">
+<button id="ai-chat-btn" type="button">💬 Demander à l'IA</button>
+<div id="ai-chat-box" role="dialog" aria-label="Assistant IA d'Adnane Arharbi">
   <div id="ai-chat-header">
     <span>Assistant — Adnane Arharbi</span>
-    <span id="ai-chat-close" style="cursor:pointer;">✕</span>
+    <span id="ai-chat-close" style="cursor:pointer;" role="button" aria-label="Fermer">✕</span>
   </div>
   <div id="ai-chat-messages">
-    <div class="ai-msg ai-bot">Hello! / Bonjour ! Ask me about Adnane's profile or projects. / Posez-moi une question sur le profil ou les projets d'Adnane.</div>
+    <div class="ai-msg ai-bot">Bonjour ! Posez-moi une question sur le profil ou les projets d'Adnane.</div>
   </div>
   <form id="ai-chat-form">
-    <input id="ai-chat-input" type="text" placeholder="Your question / Votre question..." autocomplete="off" required />
-    <button id="ai-chat-send" type="submit">Send</button>
+    <input id="ai-chat-input" type="text" placeholder="Votre question..." autocomplete="off" required />
+    <button id="ai-chat-send" type="submit">Envoyer</button>
   </form>
 </div>
 
@@ -259,14 +259,14 @@
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history }),
+          body: JSON.stringify({ messages: history, lang: "fr" }),
         });
         const data = await res.json();
-        const reply = data.reply || "Sorry, an error occurred. / Désolé, une erreur est survenue.";
+        const reply = data.reply || "Désolé, une erreur est survenue.";
         loading.textContent = reply;
         history.push({ role: "assistant", content: reply });
       } catch {
-        loading.textContent = "Unable to reach the assistant. / Impossible de joindre l'assistant.";
+        loading.textContent = "Impossible de joindre l'assistant.";
       }
     };
   })();
