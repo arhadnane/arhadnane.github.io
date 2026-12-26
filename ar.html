@@ -261,11 +261,14 @@
       const loading = addMsg("...", "ai-bot");
 
       try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history }),
-        });
+            const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              messages: history,
+              lang: "ar",
+            }),
+          });
         const data = await res.json();
         const reply = data.reply || "عذراً، حدث خطأ ما. حاول مرة أخرى.";
         loading.textContent = reply;
